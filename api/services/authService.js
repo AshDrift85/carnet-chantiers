@@ -8,4 +8,6 @@ async function trouverUtilisateurParEmail(email) {
     return lignes[0];
 }
 
-module.exports = { trouverUtilisateurParEmail};
+
+module.exports = { trouverUtilisateurParEmail };
+
