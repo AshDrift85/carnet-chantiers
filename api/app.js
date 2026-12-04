@@ -11,6 +11,11 @@ app.use(express.json());
 app.use('/api', authRoutes);
 app.use('/api/clients',verifierJeton, clientsRoutes);
 app.use('/api/chantiers', verifierJeton, chantierRoutes);
+// Gestionnaire d'erreur : attrape toute erreur non prevue
+app.use((erreur, req, res, next) => {
+    console.error(erreur); // le detail dans le terminal
+    res.status(500).json({ message: 'erreur serveur' }); // le client ne voit rien de sensible
+});
 
 app.listen(process.env.PORT, () => {
     console.log('serveur lance sur le port:' +process.env.PORT);
