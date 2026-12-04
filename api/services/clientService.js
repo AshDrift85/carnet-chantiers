@@ -13,4 +13,9 @@ async function ajouterClient(nom, telephone, email, adresse) {
     return resultat.insertId; // l'indentifiant du nouveau client
 }
 
-module.exports = {listerClients, ajouterClient};
+async function trouverClientParId(id) {
+    const [lignes] = await db.query('SELECT * FROM client WHERE id = ?', [id]);
+    return lignes[0]; // Undefined si le client n'existe pas
+}
+
+module.exports = { listerClients, ajouterClient, trouverClientParId };
