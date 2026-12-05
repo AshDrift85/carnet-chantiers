@@ -1,9 +1,11 @@
 require('dotenv').config();
+require('./mongo');
 const express = require('express');
 const clientsRoutes = require('./routes/clientRoutes');
 const authRoutes = require('./routes/authRoutes');
 const verifierJeton = require('./middlewares/verifierJeton');
 const chantierRoutes = require('./routes/chantierRoutes');
+
 
 const app = express();
 app.use(express.json());
