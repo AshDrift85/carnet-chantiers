@@ -5,6 +5,7 @@ const clientsRoutes = require('./routes/clientRoutes');
 const authRoutes = require('./routes/authRoutes');
 const verifierJeton = require('./middlewares/verifierJeton');
 const chantierRoutes = require('./routes/chantierRoutes');
+const rdvRoutes = require('./routes/rdvRoutes');
 
 
 const app = express();
@@ -13,6 +14,7 @@ app.use(express.json());
 app.use('/api', authRoutes);
 app.use('/api/clients',verifierJeton, clientsRoutes);
 app.use('/api/chantiers', verifierJeton, chantierRoutes);
+app.use('/api/rdv', rdvRoutes);
 // Gestionnaire d'erreur : attrape toute erreur non prevue
 app.use((erreur, req, res, next) => {
     console.error(erreur); // le detail dans le terminal
