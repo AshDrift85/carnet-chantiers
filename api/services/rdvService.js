@@ -39,5 +39,32 @@ async function ajouterRdv(clientId, date, heure) {
     return resultat.insertId;
 }
 
-module.exports = { listerCreneauxLibres, ajouterRdv };
+async function listerRdv() {
+    const [lignes] = await db.query(
+        ` SELECT rendez_vous.id,
+                 DATE_FORMAT(rendez_vous.date_rdv, '%Y-%m-%d') AS date_rdv,
+                 TIME_FORMAT(rendez_vous.heure_rdv, '%H:%i') AS heure_rdv,
+                 rendez_vous.statut,
+                 client.nom AS client_nom
+          FROM rendez_vous
+          JOIN client ON rendez_vous.client_id = client.id
+          WHERE rendez_vous.date_rdv >= CURDATE()
+          ORDER BY rendez_vous.date_rdv, rendez_vous.heure_rdv`
+    );
+    return lignes;
+}
+
+async function trouverRdvParId(id) {
+    const [lignes] = await db.query(
+        'SELECT * FROM rendez_vous WHERE id = ?',
+        [id]
+    );
+    return lignes[0];
+}
+
+async function supprimerRdv(id) {
+    await db.query('DELETE FROM rendez_vous WHERE id = ?', [id]);
+}
+
+module.exports = { listerCreneauxLibres, ajouterRdv, listerRdv, trouverRdvParId, supprimerRdv };
 

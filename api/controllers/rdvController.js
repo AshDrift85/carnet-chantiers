@@ -27,7 +27,7 @@ async function choisirCreneau(req, res) {
     }
     const { date, heure } = req.body;
     if (!date || !heure) {
-        return res.status(400).json({ message: 'Date et heure Obligatoires' });
+        return res.status(400).json({ message: 'Date et heure obligatoires' });
     }
     //Le creneau demande doit faire partie des creneaux libres
     const libres = await rdvService.listerCreneauxLibres();
@@ -48,4 +48,18 @@ async function choisirCreneau(req, res) {
     }
 }
 
-module.exports = {creerLienRdv, getCreneaux, choisirCreneau};
+async function getRendezVous(req, res) {
+    const rendezVous = await rdvService.listerRdv();
+    res.json(rendezVous);
+}
+
+async function annulerRdv(req, res) {
+    const rdv = await rdvService.trouverRdvParId(req.params.id);
+    if (!rdv) {
+        return res.status(404).json({ message: 'Rendez-vous introuvable' });
+    }
+    await rdvService.supprimerRdv(req.params.id);
+    res.json({ message: 'Rendez-vous annule'});
+}
+
+module.exports = {creerLienRdv, getCreneaux, choisirCreneau, getRendezVous, annulerRdv};
