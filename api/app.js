@@ -7,10 +7,11 @@ const verifierJeton = require('./middlewares/verifierJeton');
 const chantierRoutes = require('./routes/chantierRoutes');
 const rdvRoutes = require('./routes/rdvRoutes');
 const rendezVousRoutes = require('./routes/rendezVousRoutes');
-
+const path = require('path');
 
 const app = express();
 app.use(express.json());
+app.use(express.static(path.join(__dirname,'..','frontend')));
 
 app.use('/api', authRoutes);
 app.use('/api/clients',verifierJeton, clientsRoutes);
