@@ -23,6 +23,12 @@ async function afficherChantier() {
     document.getElementById('statutChantier').textContent = chantier.statut;
     document.getElementById('debutChantier').textContent = chantier.date_debut ? chantier.date_debut.slice(0, 10) : '-';
     document.getElementById('descriptionChantier').textContent = chantier.description || '';
+
+    // remplit le formulaire de modification avec les valeurs actuelles
+    document.getElementById('modTitre').value = chantier.titre;
+    document.getElementById('modDescription').value = chantier.description || '';
+    document.getElementById('modStatut').value = chantier.statut;
+    document.getElementById('modDateDebut').value = chantier.date_debut ? chantier.date_debut.slice(0, 10) : '';
 }
 
 async function afficherMateriel() {
@@ -89,6 +95,29 @@ formNote.addEventListener('submit', async (evenement) => {
     messageNote.className = 'text-success';
     messageNote.textContent = 'Note ajoutee';
     afficherNotes();
+});
+
+const formModifier = document.getElementById('formModifier');
+const messageModifier = document.getElementById('messageModifier');
+
+formModifier.addEventListener('submit', async (evenement) => {
+    evenement.preventDefault();
+
+    const resultat = await appelApi('/api/chantiers/' + idChantier, 'PUT', {
+        titre: document.getElementById('modTitre').value,
+        description: document.getElementById('modDescription').value,
+        statut: document.getElementById('modStatut').value,
+        date_debut: document.getElementById('modDateDebut').value || null,
+    });
+
+    if (!resultat.ok) {
+        messageModifier.className = 'text-danger';
+        messageModifier.textContent = resultat.donnees.message;
+        return;
+    }
+    messageModifier.className = 'text-success';
+    messageModifier.textContent = 'Chantier modifie';
+    afficherChantier();
 });
 
 document.getElementById('supprimerChantier').addEventListener('click', async () => {

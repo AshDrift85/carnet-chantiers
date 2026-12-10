@@ -29,6 +29,20 @@
             <div><button id="supprimerChantier" class="btn btn-danger btn-sm">Supprimer ce chantier</button></div>
         </div>
 
+        <form id="formModifier" class="card card-body mb-4">
+            <h2 class="h5">Modifier le chantier</h2>
+            <input id="modTitre" class="form-control mb-2" placeholder="Titre" required>
+            <textarea id="modDescription" class="form-control mb-2" placeholder="Description"></textarea>
+            <select id="modStatut" class="form-select mb-2">
+                <option value="a_planifier">A planifier</option>
+                <option value="en_cours">En cours</option>
+                <option value="termine">Termine</option>
+            </select>
+            <input id="modDateDebut" type="date" class="form-control mb-2">
+            <p id="messageModifier"></p>
+            <div><button type="submit" class="btn btn-primary">Enregistrer</button></div>
+        </form>
+
         <div class="row">
             <div class="col-md-6">
                 <h2 class="h5">Materiel</h2>
