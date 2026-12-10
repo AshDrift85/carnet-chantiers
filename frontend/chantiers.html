@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chantiers - Carnet de chantiers</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand navbar-dark bg-dark px-3">
+        <span class="navbar-brand">Carnet de chantiers</span>
+        <div class="navbar-nav me-auto">
+            <a class="nav-link" href="clients.html">Clients</a>
+            <a class="nav-link active" href="chantiers.html">Chantiers</a>
+            <a class="nav-link" href="rendezvous.html">Rendez-vous</a>
+        </div>
+        <button id="deconnexion" class="btn btn-outline-light btn-sm">Deconnexion</button>
+    </nav>
+
+    <main class="container my-4">
+        <h1 class="h3 mb-4">Chantiers</h1>
+        <div class="row">
+            <div class="col-md-8">
+                <table class="table table-striped bg-white">
+                    <thead>
+                        <tr><th>Titre</th><th>Client</th><th>Statut</th><th>Debut</th></tr>
+                    </thead>
+                    <tbody id="listeChantiers"></tbody>
+                </table>
+            </div>
+
+            <div class="col-md-4">
+                <form id="formChantier" class="card card-body">
+                    <h2 class="h5">Ajouter un chantier</h2>
+                    <select id="client" class="form-select mb-2" required>
+                        <option value="">Choisir un client</option>
+                    </select>
+                    <input id="titre" class="form-control mb-2" placeholder="Titre" required>
+                    <textarea id="description" class="form-control mb-2" placeholder="Description"></textarea>
+                    <select id="statut" class="form-select mb-2">
+                        <option value="a_planifier">A planifier</option>
+                        <option value="en_cours">En cours</option>
+                        <option value="termine">Termine</option>
+                    </select>
+                    <input id="dateDebut" type="date" class="form-control mb-2">
+                    <p id="message"></p>
+                    <button type="submit" class="btn btn-primary">Ajouter</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/chantiers.js"></script>
+</body>
+</html>

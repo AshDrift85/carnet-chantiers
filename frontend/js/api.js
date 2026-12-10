@@ -9,7 +9,7 @@ async function appelApi(url, methode = 'GET', corps) {
         method: methode,
         headers: {
             'Content-Type': 'application/json',
-            'Authorization': 'Bearer' + localStorage.getItem('jeton'),
+            'Authorization': 'Bearer ' + localStorage.getItem('jeton'),
         },
         body: corps ? JSON.stringify(corps) : undefined,
     });

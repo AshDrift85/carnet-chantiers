@@ -1,8 +1,10 @@
 const formulaire = document.getElementById('formConnexion');
 const message = document.getElementById('message');
+console.log('login.js charge');
 
 formulaire.addEventListener('submit', async (evenement) => {
-    evenement.preventDefault(); //empeche le rechargement de la page
+    evenement.preventDefault();
+    console.log('formulaire envoye');
 
     const reponse = await fetch('api/connexion', {
         method: 'POST',
@@ -12,7 +14,10 @@ formulaire.addEventListener('submit', async (evenement) => {
             password: document.getElementById('password').value,
         }),
     });
+    console.log('statut', reponse.status);
+
     const donnees = await reponse.json();
+    // ... le reste ne change pas
 
     if (!reponse.ok) {
         message.className = 'text-danger';
